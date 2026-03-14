@@ -34,17 +34,6 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     h2 { font-size: 22px; margin-bottom: 12px; color: #2F423E; }
     p { font-size: 15px; color: #7F8C8D; line-height: 1.6; }
-    .fallback { display: none; margin-top: 24px; }
-    .fallback a {
-      display: inline-block;
-      background: #2F423E;
-      color: #fff;
-      padding: 14px 32px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 16px;
-    }
   </style>
 </head>
 <body>
@@ -52,24 +41,23 @@
     <div class="spinner"></div>
     <h2>جاري التوجيه إلى التطبيق...</h2>
     <p>يرجى الانتظار لحظة</p>
-    <div class="fallback" id="fallback">
-      <p style="margin-bottom:16px">إذا لم يتم فتح التطبيق تلقائياً:</p>
-      <a id="open-app" href="#">افتح التطبيق</a>
-    </div>
   </div>
   <script>
     (function () {
+      // Grab the full fragment that Supabase appended
       var hash = window.location.hash;
-      var appUrl = 'jamloon://auth/callback' + hash;
-      
-      // Try opening the app immediately
-      window.location.href = appUrl;
-      
-      // Show fallback after 3 seconds
-      setTimeout(function () {
-        document.getElementById('fallback').style.display = 'block';
-        document.getElementById('open-app').href = appUrl;
-      }, 3000);
+
+      // The app passes its return scheme in ?redirect_scheme=exp://...
+      var params = new URLSearchParams(window.location.search);
+      var scheme = params.get('redirect_scheme');
+
+      if (scheme) {
+        // Development flow — redirect to whatever scheme the app told us
+        window.location.href = scheme + hash;
+      } else {
+        // Production fallback — use the registered custom scheme
+        window.location.href = 'jamloon://auth/callback' + hash;
+      }
     })();
   </script>
 </body>
