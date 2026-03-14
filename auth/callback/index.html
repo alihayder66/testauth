@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جاري التوجيه...</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #2C3E50;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .spinner {
+      width: 48px; height: 48px;
+      border: 4px solid #E9ECEF;
+      border-top-color: #2F423E;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 24px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h2 { font-size: 22px; margin-bottom: 12px; color: #2F423E; }
+    p { font-size: 15px; color: #7F8C8D; line-height: 1.6; }
+    .fallback { display: none; margin-top: 24px; }
+    .fallback a {
+      display: inline-block;
+      background: #2F423E;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="spinner"></div>
+    <h2>جاري التوجيه إلى التطبيق...</h2>
+    <p>يرجى الانتظار لحظة</p>
+    <div class="fallback" id="fallback">
+      <p style="margin-bottom:16px">إذا لم يتم فتح التطبيق تلقائياً:</p>
+      <a id="open-app" href="#">افتح التطبيق</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var hash = window.location.hash;
+      var appUrl = 'jamloon://auth/callback' + hash;
+      
+      // Try opening the app immediately
+      window.location.href = appUrl;
+      
+      // Show fallback after 3 seconds
+      setTimeout(function () {
+        document.getElementById('fallback').style.display = 'block';
+        document.getElementById('open-app').href = appUrl;
+      }, 3000);
+    })();
+  </script>
+</body>
+</html>
